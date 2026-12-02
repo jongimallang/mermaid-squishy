@@ -50,18 +50,31 @@
     transition:transform .1s,box-shadow .1s,background .15s;
   }
   .exitBtn:active{transform:translateY(1px);box-shadow:0 0 0 #EDE0E6;background:#FFF4F8}
-  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+  .steps{display:grid;grid-template-columns:1.16fr 1fr 1fr 1fr;gap:5px}
   .step{
-    display:flex;align-items:center;justify-content:center;gap:5px;
-    min-height:40px;padding:0 6px;border-radius:14px;background:#fff;
-    font-size:12.5px;color:#8C6C7A;box-shadow:0 2px 0 var(--pink-l);
+    display:flex;align-items:center;justify-content:center;gap:2px;
+    min-width:0;min-height:40px;padding:0 2px;border-radius:13px;background:#fff;
+    font-size:12px;color:#8C6C7A;box-shadow:0 2px 0 var(--pink-l);
     transition:transform .1s, box-shadow .1s, background .15s;
+    letter-spacing:-.03em;white-space:nowrap;overflow:hidden;
   }
-  .step b{font-family:Jua,sans-serif;font-weight:400;font-size:12px;width:17px;height:17px;
-    border-radius:50%;background:var(--pink-l);color:#C4507B;display:grid;place-items:center}
+  .step .lb{overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .step .se{font-size:13px;line-height:1;flex:0 0 auto}
+  .step b{font-family:Jua,sans-serif;font-weight:400;font-size:11px;width:15px;height:15px;
+    border-radius:50%;background:var(--pink-l);color:#C4507B;display:grid;place-items:center;flex:0 0 auto}
+  .step.pick{font-family:Jua,sans-serif;font-weight:400;font-size:12px;color:#B3537A;
+    background:linear-gradient(150deg,#FFF3F8,#FFE7F1);box-shadow:0 2px 0 #FFD3E3}
   .step.on{background:linear-gradient(150deg,#FFA9C4,#FF87AC);color:#fff;box-shadow:0 3px 0 #E2567F}
   .step.on b{background:rgba(255,255,255,.9);color:#E2567F}
+  .step.pick.on{background:linear-gradient(150deg,#A9EDEF,#5FD3D8);color:#fff;box-shadow:0 3px 0 #2AA3A9}
   .step:active{transform:translateY(1px)}
+  @media (max-width:430px){
+    .steps{gap:4px}
+    .step{font-size:10.5px;min-height:38px;border-radius:12px;gap:1px}
+    .step .se{font-size:11px}
+    .step b{width:14px;height:14px;font-size:10px}
+    .step.pick{font-size:10.5px}
+  }
 
   /* ---------------- 시작 화면 ---------------- */
   .startOverlay{
@@ -91,13 +104,14 @@
   @keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
   .startTitle{font-size:22px;color:#4B3B44;letter-spacing:-.02em;margin-top:6px}
   .startSub{font-size:12.5px;color:#8E7482;line-height:1.5;margin:7px 0 15px}
-  .startSteps{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:22px}
-  .sStep{background:#fff;border-radius:15px;padding:9px 4px 8px;box-shadow:0 2px 0 var(--pink-l)}
+  .startSteps{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-bottom:22px}
+  .sStep{background:linear-gradient(170deg,#FFFFFF,#FFF5FA);border-radius:15px;padding:9px 4px 8px;box-shadow:0 2px 0 var(--pink-l)}
+  .sStep.nob b{background:transparent}
   .sStep .e{display:block;font-size:20px;line-height:1.1}
   .sStep b{display:block;width:16px;height:16px;margin:4px auto 1px;border-radius:50%;
     background:var(--pink-l);color:#C4507B;font-family:Jua,sans-serif;font-weight:400;
     font-size:10px;line-height:16px}
-  .sStep .t{display:block;font-size:11px;color:#8C6C7A}
+  .sStep .t{display:block;font-size:10.5px;color:#8C6C7A;letter-spacing:-.02em;white-space:nowrap}
   .startBtn{
     width:100%;min-height:58px;border-radius:20px;
     font-family:Jua,sans-serif;font-size:21px;color:#fff;letter-spacing:-.01em;
@@ -137,7 +151,7 @@
     touch-action:none;display:flex;align-items:center;justify-content:center;
   }
   #cutImg{
-    max-width:76%;max-height:76%;object-fit:contain;
+    max-width:82%;max-height:82%;object-fit:contain;
     filter:drop-shadow(0 8px 12px rgba(120,80,100,.18));
     pointer-events:none;transition:transform .25s;
   }
@@ -178,6 +192,9 @@
   .cutPad.done #cutImg{animation:paperPop .6s cubic-bezier(.34,1.42,.64,1)}
   @keyframes paperPop{0%{transform:scale(1)}34%{transform:scale(1.07) rotate(-1.6deg)}70%{transform:scale(.985) rotate(.7deg)}100%{transform:scale(1)}}
   .cutBar{flex:0 0 auto;display:flex;align-items:center;gap:8px}
+  .cutTools{flex:0 0 auto;display:flex;gap:7px}
+  .cutTools .btn{flex:1 1 0;min-height:44px;font-size:12.5px}
+  .cutTools #btnCut{flex:1.3 1 0;font-size:13px}
   .bar{flex:1 1 auto;height:12px;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 2px #FFE0EC;overflow:hidden}
   .bar i{display:block;height:100%;width:0%;border-radius:999px;
     background:linear-gradient(90deg,#FFC2D6,#FF7FA8);transition:width .12s linear}
@@ -367,6 +384,33 @@
   .panel{flex:0 1 auto;min-height:0;display:flex;flex-direction:column}
   .panelPane{display:none;flex-direction:column;gap:7px;min-height:0}
   .panelPane.on{display:flex}
+  /* --- 도안 고르기 화면 --- */
+  .pickWrap{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:8px;
+    width:100%;max-width:820px;margin:0 auto}
+  .pickHead{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;flex:0 0 auto;padding:0 2px}
+  .pickHead h2{font-size:16px;color:#B3537A;letter-spacing:-.02em}
+  .pickHead span{font-size:11.5px;color:#9A8089}
+  .pickGrid{
+    flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;display:grid;
+    gap:8px;padding:2px 2px 8px;align-content:start;
+    grid-template-columns:repeat(auto-fill,minmax(92px,1fr));
+    -webkit-overflow-scrolling:touch;scrollbar-width:thin;
+  }
+  .pickCard{
+    position:relative;background:#fff;border-radius:16px;padding:8px 5px 7px;
+    display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;
+    box-shadow:0 2px 0 var(--pink-l);transition:transform .08s;min-width:0;
+  }
+  .pickCard img{width:100%;height:78px;object-fit:contain;pointer-events:none}
+  .pickCard .nm{font-size:11px;line-height:1.15;color:#7E606E;text-align:center;max-width:100%;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .pickCard.on{box-shadow:0 0 0 3px #FF8FB1 inset,0 2px 0 var(--pink-l);background:#FFF7FB}
+  .pickCard.done::before{content:"✓";position:absolute;top:4px;left:7px;font-size:10px;color:#fff;
+    background:#2AA3A9;width:16px;height:16px;border-radius:50%;display:grid;place-items:center;font-weight:700}
+  .pickCard:active{transform:scale(.96)}
+  .pickTip{flex:0 0 auto;text-align:right;font-size:10.5px;color:#A38C97;padding:0 4px;margin-top:-3px}
+  .pickTip b{color:#2AA3A9;font-weight:700}
+
   .cats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex:0 0 auto}
   .cat{
     display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
@@ -375,22 +419,7 @@
   }
   .cat .e{font-size:15px;line-height:1.1}
   .cat.on{background:linear-gradient(150deg,#DFF8F8,#A9EDEF);color:#1F8E94;box-shadow:0 2px 0 #8FDEE2}
-  .tiles{
-    display:flex;gap:7px;overflow-x:auto;overflow-y:hidden;padding:2px 2px 5px;
-    scrollbar-width:none;flex:0 0 auto
-  }
-  .tiles::-webkit-scrollbar,.tray::-webkit-scrollbar,.pages::-webkit-scrollbar{display:none}
-  .tile{
-    position:relative;flex:0 0 auto;width:76px;height:96px;border-radius:16px;background:#fff;
-    display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;
-    padding:5px 3px 6px;box-shadow:0 2px 0 var(--pink-l);overflow:hidden;
-  }
-  .tile img{width:100%;height:62px;object-fit:contain;pointer-events:none}
-  .tile .nm{font-size:10px;line-height:1.15;color:#7E606E;text-align:center;
-    max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .tile.on{box-shadow:0 0 0 3px #FF8FB1 inset,0 2px 0 var(--pink-l)}
-  .tile.on::after{content:"✓";position:absolute;top:3px;right:6px;font-size:10px;color:#E2567F;font-weight:700}
-  .tile:active{transform:scale(.96)}
+  .tray::-webkit-scrollbar,.pages::-webkit-scrollbar{display:none}
 
   .stuffHead{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#8C6C7A;flex:0 0 auto}
   .stuffHead b{font-family:Jua,sans-serif;font-weight:400;font-size:13.5px;color:#3F8F95}
@@ -471,8 +500,8 @@
   }
 
   @media (max-height:700px){
-    .tile{width:70px;height:88px}
-    .tile img{height:54px}
+    .pickCard img{height:66px}
+    .pickCard{padding:6px 4px 6px}
     .chip{width:58px;height:64px}
     .chip img{height:38px}
     .pageTab{width:56px}
@@ -481,6 +510,7 @@
     .selName{max-width:46px;font-size:10px}
     .selPct{min-width:25px;font-size:9.5px}
   }
+  .panel.off{display:none}
   @media (min-width:900px){
     .app{
       display:grid;grid-template-columns:minmax(0,1fr) 396px;
@@ -488,12 +518,15 @@
       padding:14px 20px calc(14px + env(safe-area-inset-bottom));
     }
     .top{grid-column:1/-1}
+    .app[data-step="0"] .stage,.app[data-step="1"] .stage{grid-column:1/-1}
+    .pickGrid{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}
+    .pickCard img{height:104px}
     .headRow h1{font-size:20px}
     .stage{grid-column:1;grid-row:2}
     .panel{grid-column:2;grid-row:2;justify-content:flex-start;gap:9px}
     .board{border-radius:26px}
     .cutWrap,.boardWrap,.stuffPad{max-width:760px;margin:0 auto;width:100%}
-    .tray,.tiles{flex-wrap:wrap;overflow-x:visible;overflow-y:auto}
+    .tray{flex-wrap:wrap;overflow-x:visible;overflow-y:auto}
     .tray{max-height:none}
     .sheetBack{align-items:center;padding:0}
     .sheet{border-radius:24px}
@@ -510,13 +543,27 @@
       <button class="exitBtn" id="btnExit" aria-label="끝내기">🚪 끝내기</button>
     </div>
     <nav class="steps">
-      <button class="step" data-step="1"><b>1</b>✂️ 오리기</button>
-      <button class="step" data-step="2"><b>2</b>☁️ 솜·테이프</button>
-      <button class="step on" data-step="3"><b>3</b>🏰 꾸미기</button>
+      <button class="step pick" data-step="0"><span class="se">🎨</span><span class="lb">도안 고르기</span></button>
+      <button class="step" data-step="1"><b>1</b><span class="se">✂️</span><span class="lb">오리기</span></button>
+      <button class="step" data-step="2"><b>2</b><span class="se">☁️</span><span class="lb">솜·테이프</span></button>
+      <button class="step on" data-step="3"><b>3</b><span class="se">🏰</span><span class="lb">꾸미기</span></button>
     </nav>
   </header>
 
   <main class="stage">
+    <!-- ============ STEP 0 : 도안 고르기 ============ -->
+    <section class="pane" id="pane0">
+      <div class="pickWrap">
+        <div class="pickHead">
+          <h2>🎨 어떤 도안을 만들까요?</h2>
+          <span>고르면 바로 오리기로 넘어가요</span>
+        </div>
+        <div class="cats" id="cats"></div>
+        <p class="pickTip"><b>✓</b> 표시는 이미 만든 도안이에요</p>
+        <div class="pickGrid" id="pickGrid"></div>
+      </div>
+    </section>
+
     <!-- ============ STEP 1 ============ -->
     <section class="pane" id="pane1">
       <div class="cutWrap">
@@ -532,6 +579,9 @@
         <div class="cutBar">
           <div class="bar"><i id="cutFill"></i></div>
           <span id="cutPct">0%</span>
+        </div>
+        <div class="cutTools">
+          <button class="btn" id="btnPickAgain">🎨 다른 도안 고르기</button>
           <button class="btn primary" id="btnCut">✂️ 싹둑 오리기</button>
         </div>
       </div>
@@ -588,11 +638,6 @@
   </main>
 
   <section class="panel" id="panel">
-    <div class="panelPane" id="panel1">
-      <div class="cats" id="cats"></div>
-      <div class="tiles" id="tiles"></div>
-    </div>
-
     <div class="panelPane" id="panel2">
       <div class="stuffHead"><b>☁️ 솜 채우고 테이프 붙이기</b><span id="cottonCount">0 / 8</span></div>
       <div class="dots" id="cottonDots"></div>
@@ -630,6 +675,7 @@
     <h2 class="startTitle">인어공주 스퀴시북 만들기</h2>
     <p class="startSub">바닷속 궁전에서 나만의 말랑 스퀴시를 만들어요</p>
     <div class="startSteps">
+      <div class="sStep nob"><span class="e">🎨</span><b></b><span class="t">도안 고르기</span></div>
       <div class="sStep"><span class="e">✂️</span><b>1</b><span class="t">오리기</span></div>
       <div class="sStep"><span class="e">☁️</span><b>2</b><span class="t">솜·테이프</span></div>
       <div class="sStep"><span class="e">🏰</span><b>3</b><span class="t">꾸미기</span></div>
@@ -862,14 +908,16 @@ const S = {
    5. 화면 요소
    ========================================================= */
 const el = {
+  app:document.querySelector(".app"),
   steps:[].slice.call(document.querySelectorAll(".step")),
-  panes:{1:$("#pane1"),2:$("#pane2"),3:$("#pane3")},
-  panels:{1:$("#panel1"),2:$("#panel2"),3:$("#panel3")},
+  panes:{0:$("#pane0"),1:$("#pane1"),2:$("#pane2"),3:$("#pane3")},
+  panel:$("#panel"),
+  panels:{2:$("#panel2"),3:$("#panel3")},
   badge:$("#madeBadge"), btnExit:$("#btnExit"),
   startOverlay:$("#startOverlay"), btnStart:$("#btnStart"),
   cutPad:$("#cutPad"), cutImg:$("#cutImg"), cutSvg:$("#cutSvg"),
   cutBase:$("#cutBase"), cutDone:$("#cutDone"), scissors:$("#scissors"),
-  cutHint:$("#cutHint"), cutFill:$("#cutFill"), cutPct:$("#cutPct"), btnCut:$("#btnCut"),
+  cutHint:$("#cutHint"), cutFill:$("#cutFill"), cutPct:$("#cutPct"), btnCut:$("#btnCut"), btnPickAgain:$("#btnPickAgain"),
   stuffPad:$("#stuffPad"), pieceBox:$("#pieceBox"), stuffImg:$("#stuffImg"),
   stuffBackImg:$("#stuffBackImg"), edgeImg:$("#edgeImg"), flip3d:$("#flip3d"),
   btnFlip:$("#btnFlip"), flipBadge:$("#flipBadge"),
@@ -879,7 +927,7 @@ const el = {
   board:$("#board"), bg:$("#bg"), items:$("#items"), trash:$("#trash"), boardHint:$("#boardHint"),
   snapRing:$("#snapRing"),
   selBar:$("#selBar"), selName:$("#selName"), selPct:$("#selPct"), selFlip:$("#selFlip"), selRot:$("#selRot"),
-  cats:$("#cats"), tiles:$("#tiles"),
+  cats:$("#cats"), pickGrid:$("#pickGrid"),
   pageTabs:$("#pageTabs"), tray:$("#tray"), trayCount:$("#trayCount"),
   bubStrip:$("#bubStrip"), btnBubble:$("#btnBubble"),
   btnPhoto:$("#btnPhoto"), btnUndo:$("#btnUndo"), btnClear:$("#btnClear"),
@@ -917,21 +965,29 @@ function sparkleBurst(host, count){
 function setStep(n){
   S.step = n;
   el.steps.forEach(function(b){ b.classList.toggle("on", +b.dataset.step===n); });
-  [1,2,3].forEach(function(k){
-    el.panes[k].classList.toggle("on", k===n);
-    el.panels[k].classList.toggle("on", k===n);
-  });
+  [0,1,2,3].forEach(function(k){ el.panes[k].classList.toggle("on", k===n); });
+  [2,3].forEach(function(k){ el.panels[k].classList.toggle("on", k===n); });
+  el.panel.classList.toggle("off", n<=1);
+  el.app.setAttribute("data-step", String(n));
+  if(n===0){ renderCats(); renderTiles(); }
   if(n===1){ requestAnimationFrame(setupCutPath); }
   if(n===2){ renderStuff(); }
   if(n===3){ renderPages(); renderTray(); requestAnimationFrame(fitBoard); }
 }
+function openPicker(){
+  setStep(0);
+  if(el.pickGrid) el.pickGrid.scrollTop = 0;
+}
 el.steps.forEach(function(b){
   b.addEventListener("click", function(){
     const n = +b.dataset.step;
+    audio();
+    if(n===0){ openPicker(); return; }
     if(n<=2 && !S.pid) ensurePiece(defaultPieceId());
     setStep(n);
   });
 });
+el.btnPickAgain.addEventListener("click", function(){ audio(); SFX.tape(); openPicker(); });
 function ensurePiece(pid){
   S.pid = pid;
   const st = loadPieceState(pid);
@@ -961,28 +1017,22 @@ function renderCats(){
     b.innerHTML = '<span class="e">'+c.e+'</span><span>'+c.label+'</span>';
     b.addEventListener("click", function(){
       S.cat = c.id; renderCats(); renderTiles();
-      el.tiles.scrollLeft = 0;
+      el.pickGrid.scrollTop = 0;
     });
     el.cats.appendChild(b);
   });
 }
 function renderTiles(){
-  el.tiles.innerHTML = "";
+  el.pickGrid.innerHTML = "";
   Object.keys(PIECES).forEach(function(pid){
     const p = PIECES[pid];
     if(p.c !== S.cat) return;
     const st = loadPieceState(pid);
     const b = document.createElement("button");
-    b.className = "tile" + (pid===S.pid ? " on":"");
+    b.className = "pickCard" + (pid===S.pid ? " on":"") + (st.d ? " done":"");
     b.innerHTML = '<img src="'+src(pid)+'" alt="" loading="lazy"><span class="nm">'+p.n+'</span>';
-    if(st.d){
-      const chk=document.createElement("span");
-      chk.textContent="✓";
-      chk.style.cssText="position:absolute;top:3px;right:6px;font-size:10px;color:#2AA3A9;font-weight:700";
-      b.appendChild(chk);
-    }
     b.addEventListener("click", function(){ pickPiece(pid); });
-    el.tiles.appendChild(b);
+    el.pickGrid.appendChild(b);
   });
 }
 
@@ -2068,7 +2118,7 @@ function resetAll(){
   });
   doneSet.clear();
   S.cat = "doll";
-  S.pid = null;
+    S.pid = null;
   S.cut = 0; S.cotton = 0; S.tape = 0;
   S.pageId = "gate";
   S.items = [];
@@ -2077,7 +2127,7 @@ function resetAll(){
   S.sel = null;
   applyBg();
   renderCats();
-  ensurePiece(defaultPieceId());
+  renderTiles();
   syncItems();
   renderPages();
   renderTray();
@@ -2087,17 +2137,14 @@ function resetAll(){
   el.cutHint.textContent = "점선을 따라 손가락으로 문질러 보세요";
   el.btnCut.textContent = "✂️ 싹둑 오리기";
   el.cutImg.classList.remove("isCut");
-  setStep(1);
-  setTimeout(setupCutPath, 80);
+  setStep(0);
 }
 
 el.btnStart.addEventListener("click", function(){
   audio(); SFX.win();
   hideStart();
   resetAll();
-  const first = !LS.get("sq.visited");
   LS.set("sq.visited","1");
-  toast(first ? "① 오리기 → ② 솜·테이프 → ③ 꾸미기 순서로 놀아요!" : "새로 시작해요! ① ✂️ 오리기부터", 3000);
 });
 
 // 끝내기 — 오늘 만든 개수와 마무리 선택지
