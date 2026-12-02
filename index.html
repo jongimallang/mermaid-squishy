@@ -50,6 +50,14 @@
     transition:transform .1s,box-shadow .1s,background .15s;
   }
   .exitBtn:active{transform:translateY(1px);box-shadow:0 0 0 #EDE0E6;background:#FFF4F8}
+  .sndBtn{
+    flex:0 0 auto;width:30px;height:30px;border-radius:50%;padding:0;
+    display:grid;place-items:center;font-size:14px;line-height:1;
+    background:#fff;color:#8A6E7B;box-shadow:0 2px 0 #EDE0E6;
+    transition:transform .1s,box-shadow .1s,background .15s;
+  }
+  .sndBtn:active{transform:translateY(1px);box-shadow:0 0 0 #EDE0E6}
+  .sndBtn.off{background:#F6F1F4;color:#A696A0}
   .steps{display:grid;grid-template-columns:1.16fr 1fr 1fr 1fr;gap:5px}
   .step{
     display:flex;align-items:center;justify-content:center;gap:2px;
@@ -497,6 +505,7 @@
     .logo{font-size:18px}
     .made{font-size:10px;padding:4px 8px}
     .exitBtn{font-size:10px;padding:4px 7px}
+    .sndBtn{width:27px;height:27px;font-size:12.5px}
   }
 
   @media (max-height:700px){
@@ -540,6 +549,7 @@
       <span class="logo">🧜‍♀️</span>
       <h1>인어공주 스퀴시북 만들기</h1>
       <span class="made" id="madeBadge">완성 0개</span>
+      <button class="sndBtn" id="btnBgm" aria-label="배경음악 끄기" aria-pressed="true">🔊</button>
       <button class="exitBtn" id="btnExit" aria-label="끝내기">🚪 끝내기</button>
     </div>
     <nav class="steps">
@@ -684,6 +694,8 @@
     <p class="startFoot">시작할 때마다 깨끗한 새 놀이판으로 시작해요</p>
   </div>
 </div>
+
+<audio id="bgm" src="assets/bgm-ocean.wav" loop preload="auto" playsinline></audio>
 
 <div class="toast" id="toast"></div>
 
@@ -914,6 +926,7 @@ const el = {
   panel:$("#panel"),
   panels:{2:$("#panel2"),3:$("#panel3")},
   badge:$("#madeBadge"), btnExit:$("#btnExit"),
+  btnBgm:$("#btnBgm"), bgm:$("#bgm"),
   startOverlay:$("#startOverlay"), btnStart:$("#btnStart"),
   cutPad:$("#cutPad"), cutImg:$("#cutImg"), cutSvg:$("#cutSvg"),
   cutBase:$("#cutBase"), cutDone:$("#cutDone"), scissors:$("#scissors"),
@@ -2101,6 +2114,41 @@ el.btnPhoto.addEventListener("click", savePhoto);
 /* =========================================================
    10. 시작하기 · 끝내기
    ========================================================= */
+/* ---- 🔈 배경음악 (바닷속 신나는 BGM) ---- */
+const BGM_VOL = 0.35;
+let bgmOn = true;      // 사용자가 끄지 않았으면 true
+let gameOn = false;    // 시작하기를 눌러 놀이 중인지
+function applyBgmBtn(){
+  el.btnBgm.textContent = bgmOn ? "🔊" : "🔇";
+  el.btnBgm.classList.toggle("off", !bgmOn);
+  el.btnBgm.setAttribute("aria-label", bgmOn ? "배경음악 끄기" : "배경음악 켜기");
+  el.btnBgm.setAttribute("aria-pressed", bgmOn ? "true" : "false");
+}
+function playBgm(){
+  if(!el.bgm || !bgmOn) return;
+  try{ el.bgm.volume = BGM_VOL; }catch(e){}
+  const p = el.bgm.play();
+  if(p && p.catch) p.catch(function(){});
+}
+function pauseBgm(){
+  if(!el.bgm) return;
+  try{ el.bgm.pause(); }catch(e){}
+  try{ el.bgm.currentTime = 0; }catch(e){}
+}
+function toggleBgm(){
+  bgmOn = !bgmOn;
+  if(el.bgm){
+    el.bgm.muted = !bgmOn;
+    if(bgmOn){ if(gameOn) playBgm(); }
+    else { try{ el.bgm.pause(); }catch(e){} }
+  }
+  applyBgmBtn();
+  toast(bgmOn ? "배경음악을 켰어요 🔊" : "배경음악을 껐어요 🔇");
+}
+el.btnBgm.addEventListener("click", function(){ audio(); toggleBgm(); });
+if(el.bgm){ try{ el.bgm.volume = BGM_VOL; }catch(e){} }
+applyBgmBtn();
+
 function showStart(){
   closeSheet();
   el.startOverlay.classList.remove("off");
@@ -2145,6 +2193,9 @@ el.btnStart.addEventListener("click", function(){
   hideStart();
   resetAll();
   LS.set("sq.visited","1");
+  // 자동재생 정책 때문에 사용자가 [시작하기]를 누른 이 순간에 재생을 시작한다
+  gameOn = true;
+  if(bgmOn && el.bgm){ try{ el.bgm.currentTime = 0; }catch(e){} playBgm(); }
 });
 
 // 끝내기 — 오늘 만든 개수와 마무리 선택지
@@ -2163,6 +2214,8 @@ function openFinish(){
     {label:"🔄 끝내고 처음으로", kind:"danger", run:function(){
       resetAll();
       showStart();
+      gameOn = false;
+      pauseBgm();
     }}
   ], "stack");
 }
